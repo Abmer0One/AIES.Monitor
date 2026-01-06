@@ -1,0 +1,76 @@
+<Window x:Class="AIES.Monitor.DeviceDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:AIES.Monitor.Controls"
+        Title="Gerenciar Dispositivo" Height="450" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize">
+    
+    <Window.Resources>
+        <Style x:Key="LabelStyle" TargetType="Label">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,5,0,2" />
+            <Setter Property="Foreground" Value="#333" />
+        </Style>
+        
+        <Style x:Key="TextBoxStyle" TargetType="TextBox">
+            <Setter Property="Margin" Value="0,0,0,15" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#CCCCCC" />
+            <Setter Property="MinWidth" Value="300" />
+        </Style>
+        
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="15,8" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        
+        <Style x:Key="SaveButtonStyle" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
+            <Setter Property="Background" Value="#4CAF50" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        
+        <Style x:Key="CancelButtonStyle" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
+            <Setter Property="Background" Value="#f44336" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        
+        <ScrollViewer Grid.Row="0" Margin="20,20,20,10">
+            <StackPanel>
+                <Label Content="Número:" Style="{StaticResource LabelStyle}" />
+                <TextBlock Text="Ex: 1, 2, 3..." Foreground="Gray" FontSize="10" Margin="0,0,0,2" />
+                <controls:PlaceholderTextBox x:Name="NumberTextBox" Style="{StaticResource TextBoxStyle}" />
+                
+                <Label Content="Subestação:" Style="{StaticResource LabelStyle}" />
+                <TextBlock Text="Ex: Camama, Viana..." Foreground="Gray" FontSize="10" Margin="0,0,0,2" />
+                <controls:PlaceholderTextBox x:Name="SubstationTextBox" Style="{StaticResource TextBoxStyle}" />
+                
+                <Label Content="Nome do Equipamento:" Style="{StaticResource LabelStyle}" />
+                <TextBlock Text="Ex: Gateway 1, Servidor 2..." Foreground="Gray" FontSize="10" Margin="0,0,0,2" />
+                <controls:PlaceholderTextBox x:Name="DeviceNameTextBox" Style="{StaticResource TextBoxStyle}" />
+                
+                <Label Content="Endereço IP:" Style="{StaticResource LabelStyle}" />
+                <TextBlock Text="Ex: 192.168.1.1" Foreground="Gray" FontSize="10" Margin="0,0,0,2" />
+                <controls:PlaceholderTextBox x:Name="IpAddressTextBox" Style="{StaticResource TextBoxStyle}" Margin="0,0,0,20" />
+            </StackPanel>
+        </ScrollViewer>
+        
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20">
+            <Button Name="SaveButton" Content="Salvar" Style="{StaticResource SaveButtonStyle}" 
+                    Click="SaveButton_Click" MinWidth="80" />
+            <Button Name="CancelButton" Content="Cancelar" Style="{StaticResource CancelButtonStyle}" 
+                    Click="CancelButton_Click" MinWidth="80" />
+        </StackPanel>
+    </Grid>
+</Window>

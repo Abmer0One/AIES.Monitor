@@ -1,0 +1,230 @@
+﻿<Window x:Class="AIES.Monitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2006"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AIES.Monitor"
+        xmlns:models="clr-namespace:AIES.Monitor.Models"
+        mc:Ignorable="d"
+        Title="Monitorização de Conectividade RNT-EP" Height="800" Width="1400" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Padding" Value="15" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="BorderBrush" Value="#E0E0E0" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Margin" Value="5" />
+        </Style>
+        
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#4CAF50" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Padding" Value="15,8" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#45a049" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
+            <Setter Property="Background" Value="#f44336" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#d32f2f" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <Style x:Key="InfoButtonStyle" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
+            <Setter Property="Background" Value="#2196F3" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <Style x:Key="HeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#333" />
+        </Style>
+        
+        <Style x:Key="DeviceStatusEllipseStyle" TargetType="Ellipse">
+            <Setter Property="Width" Value="12" />
+            <Setter Property="Height" Value="12" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        
+        <Style x:Key="DeviceStatusTextStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="10" />
+        </Style>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <!-- Cabeçalho -->
+        <Border Grid.Row="0" Background="#1976D2" Padding="20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="Monitorização de Conectividade RNT-EP" FontSize="24" FontWeight="Bold" 
+                               Foreground="White" HorizontalAlignment="Left" />
+                    <TextBlock Text="Sistema de Monitoramento de Dispositivos de Rede" FontSize="14" 
+                               Foreground="#BBDEFB" HorizontalAlignment="Left" Margin="0,5,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#E3F2FD" Padding="10" CornerRadius="20" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Name="OnlineCountText" Text="Online: 0" Foreground="#1976D2" FontWeight="SemiBold" />
+                            <TextBlock Text=" | " Foreground="#90A4AE" Margin="5,0" />
+                            <TextBlock Name="OfflineCountText" Text="Offline: 0" Foreground="#f44336" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Painel de Controles de Monitoramento -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Margin="10,10,10,5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                
+                <Button Grid.Column="0" Name="StartMonitorButton" Content="▶ Iniciar" 
+                        Style="{StaticResource ButtonStyle}" Click="StartMonitorButton_Click" />
+                <Button Grid.Column="1" Name="StopMonitorButton" Content="⏹ Parar" 
+                        Style="{StaticResource DangerButtonStyle}" Click="StopMonitorButton_Click" />
+                
+                <TextBlock Grid.Column="2" Text="Intervalo:" VerticalAlignment="Center" Margin="20,0,5,0" FontWeight="SemiBold" />
+                <ComboBox Grid.Column="3" Name="IntervalComboBox" SelectedIndex="1" Width="100" Margin="0,0,20,0">
+                    <ComboBoxItem Content="5 seg" Tag="5" />
+                    <ComboBoxItem Content="10 seg" Tag="10" />
+                    <ComboBoxItem Content="30 seg" Tag="30" />
+                    <ComboBoxItem Content="60 seg" Tag="60" />
+                </ComboBox>
+                
+                <TextBlock Grid.Column="4" Text="Filtrar por Subestação:" VerticalAlignment="Center" Margin="0,0,5,0" FontWeight="SemiBold" />
+                <ComboBox Grid.Column="5" Name="FilterSubstationComboBox" Width="150" Margin="0,0,20,0"
+                          SelectionChanged="FilterSubstationComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Todas as Subestações" />
+                </ComboBox>
+                
+                <TextBlock Grid.Column="6" Text="Filtrar por Estado:" VerticalAlignment="Center" FontWeight="SemiBold" />
+                <ComboBox Grid.Column="7" Name="FilterStatusComboBox" Width="120" 
+                          SelectionChanged="FilterStatusComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Todos os Estados" />
+                    <ComboBoxItem Content="OK" />
+                    <ComboBoxItem Content="Falha" />
+                    <ComboBoxItem Content="Avariado" />
+                </ComboBox>
+            </Grid>
+        </Border>
+        
+        <!-- Abas para Monitoramento e Tempo Offline -->
+        <TabControl Grid.Row="3" Margin="10,0,10,10" SelectionChanged="TabControl_SelectionChanged">
+            <TabItem Header="Monitoramento">
+                <Border Style="{StaticResource CardStyle}" Margin="0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        
+                        <!-- Painel de CRUD de Dispositivos -->
+                        <Border Grid.Row="0" Style="{StaticResource CardStyle}" Margin="0,0,0,5">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                
+                                <TextBlock Grid.Column="0" Text="Gerenciamento de Dispositivos" Style="{StaticResource HeaderStyle}" />
+                                
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <Button Name="AddDeviceButton" Content="+ Adicionar" Style="{StaticResource InfoButtonStyle}" 
+                                            Click="AddDeviceButton_Click" Margin="0,0,5,0" />
+                                    <Button Name="EditDeviceButton" Content="Editar" Style="{StaticResource ButtonStyle}" 
+                                            Click="EditDeviceButton_Click" Margin="0,0,5,0" />
+                                    <Button Name="DeleteDeviceButton" Content="Excluir" Style="{StaticResource DangerButtonStyle}" 
+                                            Click="DeleteDeviceButton_Click" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        
+                        <!-- Tabela de Dispositivos -->
+                        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Margin="0,0,0,0">
+                            <DataGrid Name="DevicesDataGrid" 
+                                      AutoGenerateColumns="False" 
+                                      CanUserAddRows="False" 
+                                      CanUserDeleteRows="False"
+                                      CanUserSortColumns="True"
+                                      HeadersVisibility="Column"
+                                      GridLinesVisibility="Horizontal"
+                                      SelectionMode="Single"
+                                      SelectionUnit="FullRow"
+                                      RowHeight="35">
+                            
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Nº" Binding="{Binding Number}" Width="60" />
+                                <DataGridTextColumn Header="Subestação" Binding="{Binding Substation}" Width="120" />
+                                <DataGridTextColumn Header="Nome do Equipamento" Binding="{Binding DeviceName}" Width="150" />
+                                <DataGridTextColumn Header="IP" Binding="{Binding IpAddress}" Width="120" />
+                                
+                                <DataGridTemplateColumn Header="Estado" Width="100">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Ellipse Style="{StaticResource DeviceStatusEllipseStyle}" Fill="{Binding StatusColor}" 
+                                                         ToolTip="{Binding StatusDescription}" />
+                                                <TextBlock Text="{Binding StatusDisplay}" Style="{StaticResource DeviceStatusTextStyle}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                
+                                <DataGridTextColumn Header="Tempo de Resposta (ms)" Binding="{Binding ResponseTime}" Width="140" />
+                                <DataGridTextColumn Header="Última Verificação" Binding="{Binding LastChecked, StringFormat='HH:mm:ss dd/MM/yyyy'}" Width="140" />
+                                <DataGridTextColumn Header="Ativo" Binding="{Binding IsActive, StringFormat='{}{0:Sim/Não}'}" Width="80" />
+                            </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+                    </Grid>
+                </Border>
+            </TabItem>
+            
+            <TabItem Header="Tempo Offline">
+                <Border Style="{StaticResource CardStyle}" Margin="0">
+                    <ContentPresenter x:Name="TempoOfflineContent" />
+                </Border>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
